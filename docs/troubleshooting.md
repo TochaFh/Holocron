@@ -1,24 +1,27 @@
-# Diagnóstico e correção do bloqueio de Wi-Fi no Debian
+# Diagnóstico e solução de problemas
 
-**Projeto:** Holocron  
+Este documento reúne problemas encontrados durante a utilização do Holocron, seus diagnósticos e as soluções aplicadas.
+
+## 1. Wi-Fi bloqueado por software após a instalação
+
+**Data:** 18/12/2026  
 **Sistema:** Debian GNU/Linux 13 (Trixie)  
 **Hardware:** Lenovo IdeaPad Slim 3 15AHP10  
 **Adaptador Wi-Fi:** Realtek RTL8852BE (Wi-Fi 6)  
-**Interface de rede:** `wlp1s0`  
 **Driver:** `rtw89_8852be`  
-**Data:** 18/12/2026
+**Interface:** `wlp1s0`
 
-## 1. Problema identificado
+### 1.1 Sintoma
 
-Após a instalação do Debian 13, o adaptador Wi-Fi interno não estava conseguindo estabelecer conexão com a rede.
+Após a instalação do Debian, o adaptador Wi-Fi interno não conseguia estabelecer conexão com a rede.
 
 A interface `wlp1s0` encontrava-se inicialmente em estado `DOWN`, sem rota de rede disponível. As tentativas de acesso à Internet também apresentavam falhas de resolução DNS.
 
 O adaptador era reconhecido pelo sistema, portanto o problema não indicava necessariamente ausência de driver ou incompatibilidade com o hardware.
 
-## 2. Investigação
+### 1.2 Diagnóstico
 
-Durante o diagnóstico, verificamos o estado dos dispositivos de bloqueio por rádio utilizando os arquivos disponibilizados pelo subsistema `rfkill`:
+Durante a investigação, verificamos o estado dos dispositivos de bloqueio por rádio utilizando os arquivos disponibilizados pelo subsistema `rfkill`:
 
 ```bash
 cat /sys/class/rfkill/rfkill*/{name,soft,hard}
@@ -35,11 +38,9 @@ Foram identificados quatro dispositivos:
 
 O valor `1` em `soft` indica bloqueio por software, enquanto `0` em `hard` indica ausência de bloqueio físico.
 
-O resultado apontou que os dispositivos estavam bloqueados por software, e não por uma chave ou bloqueio físico do notebook.
+O resultado apontou bloqueios por software nos dispositivos de rádio. Os dispositivos `ideapad_wlan` e `phy0` eram particularmente relevantes para o funcionamento do Wi-Fi.
 
-Os dispositivos `ideapad_wlan` e `phy0` eram particularmente relevantes para o funcionamento do Wi-Fi.
-
-## 3. Correção aplicada
+### 1.3 Solução aplicada
 
 Foi necessário remover o bloqueio por software dos dois dispositivos relacionados ao Wi-Fi.
 
@@ -59,9 +60,9 @@ echo 0 | sudo tee /sys/class/rfkill/rfkill3/soft
 
 Após remover os dois bloqueios, a interface `wlp1s0` passou a ficar disponível (`UP`).
 
-**Observação:** os índices `rfkill1` e `rfkill3` correspondem à identificação observada durante essa sessão. Eles não devem ser considerados identificadores permanentes, pois a enumeração dos dispositivos pode variar entre inicializações. Em uma nova investigação, é necessário conferir os nomes dos dispositivos antes de executar os comandos.
+**Observação:** os índices `rfkill1` e `rfkill3` correspondem à identificação observada durante aquela sessão. Eles não devem ser considerados identificadores permanentes, pois a enumeração dos dispositivos pode variar entre inicializações. É necessário conferir os nomes antes de executar comandos direcionados a esses arquivos.
 
-## 4. Reativação da interface de rede
+### 1.4 Reativação da interface
 
 Com os bloqueios removidos, executamos:
 
@@ -73,7 +74,7 @@ A operação foi concluída com sucesso.
 
 O sistema já utilizava a infraestrutura de rede baseada em `ifupdown`, `wpa_supplicant` e `dhcpcd`. Não foi necessário instalar NetworkManager ou substituir a configuração de rede existente.
 
-## 5. Validação
+### 1.5 Validação
 
 Após a correção:
 
@@ -85,7 +86,7 @@ Após a correção:
 
 A persistência após a reinicialização indicou que não foi necessário repetir manualmente o procedimento a cada inicialização.
 
-## 6. Diagnóstico final
+### 1.6 Diagnóstico final
 
 O problema foi causado por bloqueios de rádio por software registrados no subsistema `rfkill`.
 
@@ -93,33 +94,31 @@ A remoção do bloqueio dos dispositivos `ideapad_wlan` e `phy0`, seguida da rea
 
 Não foi necessário substituir o driver, instalar outro gerenciador de rede ou modificar a arquitetura de conectividade do Debian.
 
-## 7. Observações para futuras investigações
+### 1.7 Referência de diagnóstico
 
-Caso o Wi-Fi volte a apresentar problemas:
+Os comandos abaixo foram utilizados durante a investigação e podem ser úteis em futuras ocorrências:
 
-1. Verificar se o adaptador continua sendo reconhecido pelo kernel.
-2. Conferir o estado dos dispositivos em `/sys/class/rfkill/`.
-3. Identificar os dispositivos pelo nome, sem presumir que os índices numéricos serão os mesmos.
-4. Verificar se existe bloqueio por software (`soft`) ou por hardware (`hard`).
-5. Caso necessário, remover o bloqueio dos dispositivos relacionados ao Wi-Fi.
-6. Reativar a interface com `ifup` e verificar a conectividade.
-
-Comandos úteis para diagnóstico:
+**Identificar os dispositivos `rfkill`:**
 
 ```bash
-# Identificar os dispositivos rfkill
 for device in /sys/class/rfkill/rfkill*; do
     echo "Dispositivo: $(cat "$device/name")"
     echo "Soft: $(cat "$device/soft")"
     echo "Hard: $(cat "$device/hard")"
     echo
 done
+```
 
-# Verificar interfaces de rede
+**Verificar interfaces de rede:**
+
+```bash
 ip link show
+```
 
-# Verificar a configuração da interface
+**Consultar a configuração da interface:**
+
+```bash
 cat /etc/network/interfaces
 ```
 
-**Nota de segurança:** a configuração de rede pode conter credenciais da rede Wi-Fi. Antes de versionar arquivos de configuração no Git, é necessário remover ou externalizar senhas e outros dados sensíveis.
+**Observação de segurança:** arquivos de configuração de rede podem conter credenciais Wi-Fi. Antes de versioná-los no Git, é necessário remover ou externalizar senhas e outros dados sensíveis.
