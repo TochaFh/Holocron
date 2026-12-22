@@ -1,0 +1,4 @@
+echo "$SUDO_EDITOR"
+export SUDO_EDITOR=/usr/bin/mousepad
+sudoedit /etc/greetd/config.toml
+

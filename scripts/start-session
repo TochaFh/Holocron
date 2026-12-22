@@ -1,0 +1,5 @@
+# start session script
+
+#!/bin/sh
+
+exec sway
