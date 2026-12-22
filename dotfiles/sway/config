@@ -18,6 +18,8 @@ set $term foot
 # Your preferred application launcher
 set $menu wmenu-run
 
+set $browser brave-browser
+
 include /etc/sway/config-vars.d/*
 
 ### Output configuration
@@ -59,6 +61,9 @@ input "1267:12926:ELAN06FA:00_04F3:327E_Touchpad" {
 #
     # Start a terminal
     bindsym $mod+Return exec $term
+
+    # Start browser
+    bindsym $mod+i exec $browser
 
     # Kill focused window
     bindsym $mod+Shift+q kill
