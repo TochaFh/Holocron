@@ -34,7 +34,12 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Estabelecer e documentar o fluxo de gerenciamento dos dotfiles.
-- Organizar gradualmente as configurações dos aplicativos no repositório.
-- Aprimorar e documentar o ambiente Sway.
-- Desenvolver o ambiente de terminal com Zsh e Starship.
+- tuigreet
+- Comportamento do sistema para botão power, fechamento de tampa e bateria baixa.
+- Agente ssh
+- Gerenciador de arquivos (já existe um padrão?)
+- Desenvolver o ambiente de terminal com Zsh e Starship (e explorar configurações do foot).
+- Wallpaper
+- Waybar
+- Mais customizações do sway (como bordas e margens das janelas)
+
