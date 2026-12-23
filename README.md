@@ -34,11 +34,10 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- tuigreet
-- Comportamento do sistema para botão power, fechamento de tampa e bateria baixa.
 - Agente ssh
 - Gerenciador de arquivos (já existe um padrão?)
 - Desenvolver o ambiente de terminal com Zsh e Starship (e explorar configurações do foot).
+- Sistema de Notificações (incluindo notificações quando bateria baixa)
 - Wallpaper
 - Waybar
 - Mais customizações do sway (como bordas e margens das janelas)
