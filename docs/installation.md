@@ -331,3 +331,42 @@ Foi decidido manter a Swaybar padrão neste primeiro momento, priorizando uma in
 ---
 
 **Resultado da etapa:** instalação limpa do Debian 13 concluída, com o sistema inicializando corretamente. O Wi-Fi foi recuperado, o Sway e suas aplicações iniciais foram configurados, e o teclado, a bateria e o controle de brilho foram validados.
+
+
+
+## Clipboard persistence
+
+### wl-clip-persist
+
+Utilizado para manter o conteúdo atual do clipboard disponível mesmo após o fechamento da aplicação de origem.
+
+**Instalação**
+
+O projeto é instalado via Cargo, utilizando o repositório oficial:
+
+```bash
+sudo apt install cargo rustc
+
+cargo install --git https://github.com/Linus789/wl-clip-persist --locked
+```
+
+**Configuração**
+
+Adicionado ao arquivo `~/.config/sway/config`:
+
+```ini
+exec $HOME/.cargo/bin/wl-clip-persist --clipboard regular
+```
+
+O processo é iniciado automaticamente junto com o Sway.
+
+**Funcionamento**
+
+- Mantém o conteúdo atual do clipboard disponível após o fechamento da aplicação de origem.
+- Funciona em conjunto com os atalhos convencionais `Ctrl+C` e `Ctrl+V`.
+- Não mantém histórico de cópias.
+- A persistência ocorre em memória e não sobrevive ao encerramento da sessão.
+
+**Teste realizado**
+
+Copiar um texto no Mousepad, fechar a aplicação e colar o conteúdo em outro aplicativo. Funcionamento validado.
