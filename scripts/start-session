@@ -2,4 +2,11 @@
 
 #!/bin/sh
 
+# aproveita o agente ssh preparado pelo debian
+# (systemd cuida do lifecycle dele durante uma sessão de usuário)
+export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/openssh_agent"
+
+# caso fôssemos criar nosso agente manualmente
+#eval "$(ssh-agent -s)"
+
 exec sway
