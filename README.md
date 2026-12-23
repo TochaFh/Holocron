@@ -34,8 +34,6 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Agente ssh
-- Problema ctrl+c | ctrl+v
 - Gerenciador de arquivos (já existe um padrão?)
 - Desenvolver o ambiente de terminal com Zsh e Starship (e explorar configurações do foot).
 - Sistema de Notificações (incluindo notificações quando bateria baixa)
