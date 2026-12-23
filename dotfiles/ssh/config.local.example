@@ -1,0 +1,7 @@
+# Exemplo de configurações específicas de hosts.
+#
+# exemplo NÃO usado:
+# Host meu-servidor
+#     HostName exemplo.com
+#     User usuario
+#     IdentityFile ~/.ssh/id_ed25519
