@@ -44,10 +44,14 @@ bindkey -e
 alias zshrc='mousepad ~/.zshrc'
 alias load-zshrc='source ~/.zshrc'
 
+alias holo='cd ~/Holocron'
+
 alias gs='git status'
 alias ga='git add'
 alias gc='git commit'
 alias gp='git push'
+alias gc='git commit'
+alias gcm='git commit -m'
 
 # ==========================================
 # Integrations
@@ -57,6 +61,9 @@ eval "$(starship init zsh)"
 
 # Autosuggestions
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# Zoxide
+eval "$(zoxide init zsh)"
 
 # Syntax highlighting
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
