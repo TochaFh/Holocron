@@ -34,8 +34,8 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Gerenciador de arquivos (já existe um padrão?)
 - Desenvolver o ambiente de terminal com Zsh e Starship (e explorar configurações do foot).
+- Zoxide
 - Sistema de Notificações (incluindo notificações quando bateria baixa)
 - Wallpaper
 - Waybar
