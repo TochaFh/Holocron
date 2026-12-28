@@ -34,10 +34,10 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Mais customizações do sway (como bordas e margens das janelas)
-- Wallpaper auto change
 - Waybar
+- Temas de cores
+- Wallpaper auto change
 - Sistema de Notificações (incluindo notificações quando bateria baixa)
-- Clipboard system
 - Font change helper
+- Clipboard system
 
