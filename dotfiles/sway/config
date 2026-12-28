@@ -68,8 +68,10 @@ input "1267:12926:ELAN06FA:00_04F3:327E_Touchpad" {
     # Start browser
     bindsym $mod+i exec $browser
 
-    # Edit .zshrc
+    # Edit sway config
+    bindsym $mod+c exec mousepad ~/.zshrc
 
+    # Edit .zshrc
     bindsym $mod+z exec mousepad ~/.zshrc
 
     # Kill focused window
@@ -245,6 +247,19 @@ input type:keyboard {
 
 
 
+# Window borders
+default_border pixel 2
+default_floating_border pixel 2
+
+# Gaps
+gaps inner 5
+#gaps outer 5
+
+smart_borders on
+
+
+
 # Wallpaper
 output * bg $HOME/Vault/wallpapers/Japanese_Lofi.png fill
+
 

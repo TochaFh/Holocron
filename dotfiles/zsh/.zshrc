@@ -47,6 +47,8 @@ alias load-zshrc='source ~/.zshrc'
 alias holo='cd ~/Holocron'
 alias holo-readme='mousepad ~/Holocron/README.md'
 
+alias cfg-sway='mousepad ~/.config/sway/config'
+
 alias gs='git status'
 alias ga='git add'
 alias gc='git commit'
