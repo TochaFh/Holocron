@@ -68,6 +68,10 @@ input "1267:12926:ELAN06FA:00_04F3:327E_Touchpad" {
     # Start browser
     bindsym $mod+i exec $browser
 
+    # Edit .zshrc
+
+    bindsym $mod+z exec mousepad ~/.zshrc
+
     # Kill focused window
     bindsym $mod+Shift+q kill
 
