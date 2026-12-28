@@ -234,10 +234,13 @@ bar {
 include /etc/sway/config.d/*
 
 
-# ==========================================
-# HOLOCRON — PERSONAL CONFIGURATION
-# ==========================================
 
 input type:keyboard {
     xkb_layout br
 }
+
+
+
+# Wallpaper
+output * bg $HOME/Vault/wallpapers/Japanese_Lofi.png fill
+
