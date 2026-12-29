@@ -1,0 +1,108 @@
+
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 8,
+
+	"modules-left": [
+		"group/island-workspaces"
+	],
+
+	"modules-center": [
+		"sway/window"
+	],
+
+	"modules-right": [
+		"group/island-connectivity",
+		"group/island-resources",
+		"group/island-status"
+	],
+
+	"group/island-workspaces": {
+		"orientation": "horizontal",
+		"modules": [
+		    "sway/workspaces",
+		    "sway/mode"
+		]
+	},
+
+	"group/island-connectivity": {
+		"orientation": "horizontal",
+		"modules": [
+		    "network"
+		]
+	},
+
+	"group/island-resources": {
+		"orientation": "horizontal",
+		"modules": [
+		    "cpu",
+		    "memory"
+		]
+	},
+
+	"group/island-status": {
+		"orientation": "horizontal",
+		"modules": [
+		    "battery",
+		    "clock"
+		]
+	},
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true
+    },
+
+    "sway/window": {
+        "max-length": 60
+    },
+
+    "network": {
+		"interface": "wlp1s0",
+		"interval": 5,
+		"format-wifi": " {essid}",
+		"format-ethernet": " {ifname}",
+		"format-disconnected": "󰖪 disconnected",
+		"tooltip-format": "{ifname}: {ipaddr}"
+	},
+
+	"cpu": {
+		"interval": 5,
+		"format": "CPU {usage}%"
+	},
+
+	"memory": {
+		"interval": 10,
+		"format": "MEM {}%"
+	},
+
+	"battery": {
+		"bat": "BAT0",
+		"design-capacity": false,
+		"interval": 30,
+		"states": {
+		    "warning": 30,
+		    "critical": 15
+		},
+		"format-charging": "󰂄 {capacity}%",
+		"format-discharging": "{icon} {capacity}%",
+		"format-full": " {capacity}%",
+		"format-not-charging": " {capacity}%",
+		"format": "{icon} {capacity}%",
+		"format-icons": [
+		    "",
+		    "",
+		    "",
+		    "",
+		    ""
+		]
+	},
+
+	"clock": {
+		"interval": 60,
+		"format": " {:%H:%M}",
+		"tooltip-format": "{:%A, %d de %B de %Y}"
+	}
+}

@@ -1,0 +1,20 @@
+general {
+    colors = true
+    interval = 5
+}
+
+order += "battery 0"
+order += "tztime local"
+
+battery 0 {
+    format = "%status %percentage"
+    format_down = "No battery"
+    status_chr = "Charging"
+    status_bat = "Battery"
+    status_full = "Full"
+    path = "/sys/class/power_supply/BAT%d/uevent"
+}
+
+tztime local {
+    format = "%d/%m/%Y %H:%M"
+}

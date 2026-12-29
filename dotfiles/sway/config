@@ -69,7 +69,7 @@ input "1267:12926:ELAN06FA:00_04F3:327E_Touchpad" {
     bindsym $mod+i exec $browser
 
     # Edit sway config
-    bindsym $mod+c exec mousepad ~/.zshrc
+    bindsym $mod+c exec mousepad ~/.config/sway/config
 
     # Edit .zshrc
     bindsym $mod+z exec mousepad ~/.zshrc

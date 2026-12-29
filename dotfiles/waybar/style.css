@@ -1,0 +1,60 @@
+* {
+    font-family: "MartianMono Nerd Font Mono";
+    font-size: 12px;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+}
+
+/* Barra transparente */
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+}
+
+/* Ilhas */
+#island-workspaces,
+#island-connectivity,
+#island-resources,
+#island-status,
+#window {
+    background: rgba(30, 30, 46, 0.92);
+    border-radius: 12px;
+    margin: 5px 4px;
+    padding: 0 10px;
+}
+
+/* Conteúdo interno dos grupos */
+#network,
+#cpu,
+#memory,
+#battery,
+#clock,
+#mode {
+    background: transparent;
+    margin: 0;
+    padding: 0 4px;
+}
+
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    margin: 0 1px;
+    min-width: 20px;
+    border-radius: 6px;
+}
+
+#battery.warning {
+    color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+}
