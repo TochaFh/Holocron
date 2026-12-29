@@ -2,8 +2,10 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
-    "spacing": 8,
+    "height": 34,
+    "spacing": 2,
+	"margin-left": 3,
+    "margin-right": 3,
 
 	"modules-left": [
 		"group/island-workspaces"
@@ -22,8 +24,7 @@
 	"group/island-workspaces": {
 		"orientation": "horizontal",
 		"modules": [
-		    "sway/workspaces",
-		    "sway/mode"
+		    "sway/workspaces"
 		]
 	},
 
@@ -103,6 +104,6 @@
 	"clock": {
 		"interval": 60,
 		"format": " {:%H:%M}",
-		"tooltip-format": "{:%A, %d de %B de %Y}"
+		"tooltip-format": "{:%A, %B %dth, %Y}"
 	}
 }

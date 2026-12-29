@@ -34,7 +34,6 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Waybar
 - Temas de cores
 - Wallpaper auto change
 - Sistema de Notificações (incluindo notificações quando bateria baixa)
