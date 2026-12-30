@@ -34,9 +34,11 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Temas de cores
-- Wallpaper auto change
 - Sistema de Notificações (incluindo notificações quando bateria baixa)
+- Temas de cores (scipt de aplicar globalmente)
+- Wallpaper auto change (script próprio)
+- Wi-Fi helper
 - Font change helper
 - Clipboard system
+- Som / Áudio
 

@@ -229,6 +229,10 @@ bar {
 include /etc/sway/config.d/*
 
 
+# sway notification center
+exec swaync
+bindsym $mod+n exec swaync-client -t -sw
+
 
 input type:keyboard {
     xkb_layout br

@@ -1,0 +1,60 @@
+
+{
+    "$schema": "/etc/xdg/swaync/configSchema.json",
+
+    "positionX": "right",
+    "positionY": "top",
+
+    "layer": "overlay",
+    "control-center-layer": "top",
+    "layer-shell": true,
+    "layer-shell-cover-screen": true,
+
+	"cssPriority": "user",
+
+    "timeout": 10,
+    "timeout-low": 5,
+    "timeout-critical": 0,
+
+    "fit-to-screen": true,
+    "relative-timestamps": true,
+
+    "control-center-width": 500,
+    "control-center-height": 600,
+    "notification-window-width": 500,
+
+	"control-center-margin-top": 100,
+	"control-center-margin-bottom": 100,
+	"control-center-margin-right": 10,
+	"control-center-margin-left": 0,
+
+    "keyboard-shortcuts": true,
+    "transition-time": 200,
+
+    "hide-on-clear": false,
+    "hide-on-action": false,
+    "text-empty": "No Notifications",
+
+    "widgets": [
+		"inhibitors",
+        "title",
+        "dnd",
+        "notifications"
+    ],
+
+    "widget-config": {
+		"inhibitors": {
+			"text": "Inhibitors",
+			"clear-all-button": false,
+			"button-text": "Clear All"
+		},
+        "title": {
+            "text": "Knowledge",
+            "clear-all-button": true,
+            "button-text": "Clear All"
+        },
+        "dnd": {
+            "text": "Do Not Disturb"
+        }
+    }
+}
