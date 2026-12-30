@@ -34,11 +34,15 @@ O projeto reúne informações sobre o hardware, o sistema operacional, os progr
 
 ## Próximos objetivos
 
-- Sistema de Notificações (incluindo notificações quando bateria baixa)
-- Temas de cores (scipt de aplicar globalmente)
-- Wallpaper auto change (script próprio)
 - Wi-Fi helper
-- Font change helper
-- Clipboard system
+- VSCode
+- Configurar ambiente de desenvolvimento em Rust
+- Definir estrutura de repos para sub projetos do Holocron
+- Monitor de bateria (em Rust)
+- Gerenciador de Temas de Cores (em Python provavelmente)
+- Wallpaper / Colors cycler (script em Rust ou Python)
+- Font change helper (script em Python provavelmente)
+- Gerenciador de Clipboard (em Rust)
 - Som / Áudio
+- Bluetooth
 
